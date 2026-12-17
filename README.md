@@ -58,3 +58,37 @@ Upgrade to **BashGate Pro (`$19` one-time, MIT)** at https://ironpebblelabs.com/
 ## Support & Non-Affiliation
 Async support: `support@ironpebblelabs.com` · Storefront: https://ironpebblelabs.com  
 Independent MIT-licensed developer tool by IronPebble Labs. Not affiliated with Anthropic.
+
+<!-- AVE-MKT-README-START -->
+## Turn the bashgate README into a compound-Bash failure-mode quickstart with 3-path routing
+
+## Why this exists: compound commands vs. prefix permission rules
+
+Claude Code Bash permission rules in `settings.json` match on command patterns. Multiple users have reported permission issues where a compound command chains extra work onto an allowed prefix:
+
+```bash
+# You allowed:  Bash(git status:*)
+# The agent runs:
+git status && rm -rf ./build
+git log | sh
+```
+
+The failure mode is a policy written for one command being evaluated against a command line that contains several.
+
+### The approach: a fail-closed PreToolUse hook
+
+`bashgate` runs as a Claude Code `PreToolUse` hook on the `Bash` tool. It does three things:
+
+1. Splits the proposed command line on `&&`, `||`, `;` and `|`.
+2. Evaluates every segment against your rule pack.
+3. Fails closed: if any segment is unmatched or cannot be parsed, the call is denied or sent to `ask`, not silently allowed.
+
+Hooks are registered in `settings.json` under `hooks.PreToolUse` with `"matcher": "Bash"`. See the install section below for the exact command path.
+
+### Three ways to use it
+
+| Path | What you get | Cost |
+|---|---|---|
+| This MIT repo | Full source; read every line before installing | Free |
+| Packaged Pro ZIP | One-time packa
+<!-- AVE-MKT-README-END -->
